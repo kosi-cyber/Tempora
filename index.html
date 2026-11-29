@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temperature Converter & Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="welcomePopup" class="welcome-popup">
+        Welcome to TEMPORA 🌡️
+        <span>Start tools. Simple solutions.</span>
+    </div>
+
+    <main class="app">
+
+        <!-- TEMPERATURE CONVERTER -->
+        <section class="temperature-section">
+
+            <header class="heading">
+                <h1>Temperature <span>Converter</span></h1>
+                <p>Instant Celsius, Fahrenheit & Kelvin Conversion</p>
+            </header>
+
+            <div class="converter-card">
+
+                <div class="conversion-grid">
+
+                    <div class="input-side">
+                        <label for="fromUnit">FROM</label>
+                        <select id="fromUnit">
+                            <option value="C">Celsius (°C)</option>
+                            <option value="F">Fahrenheit (°F)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+
+                        <input type="number" id="temperatureInput"
+                            placeholder="Enter temperature" step="any">
+                    </div>
+
+                    <button id="swapBtn" class="swap-btn" title="Swap units">
+                        ⇄
+                    </button>
+
+                    <div class="output-side">
+                        <label for="toUnit">TO</label>
+                        <select id="toUnit">
+                            <option value="F">Fahrenheit (°F)</option>
+                            <option value="C">Celsius (°C)</option>
+                            <option value="K">Kelvin (K)</option>
+                        </select>
+
+                        <div class="result-display" id="result">
+                            0.00
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="temperature-info">
+                    <div class="info-box">
+                        <span>❄️</span>
+                        <div>
+                            <small>Kelvin</small>
+                            <strong id="kelvinInfo">273.15 K</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <span>🌡️</span>
+                        <div>
+                            <small>Fahrenheit</small>
+                            <strong id="fahrenheitInfo">32 °F</strong>
+                        </div>
+                    </div>
+
+                    <div class="info-box">
+                        <span>💧</span>
+                        <div>
+                            <small>Celsius</small>
+                            <strong id="celsiusInfo">0 °C</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="converter-actions">
+                    <button id="resetBtn" class="reset-btn">↻ Reset</button>
+                    <span id="status">Ready to convert</span>
+                </div>
+
+            </div>
+
+            <div class="features">
+                <div>⚡ Instant Conversion</div>
+                <div>🛡️ Accurate Results</div>
+                <div>🔄 Three Temperature Scales</div>
+            </div>
+
+        </section>
+
+
+        <!-- SMALL CALCULATOR -->
+        <section class="calculator-section">
+
+            <div class="calculator-heading">
+                <div>
+                    <h2>Mini <span>Calculator</span></h2>
+                    <p>Your everyday calculation tool</p>
+                </div>
+
+                <span class="calculator-icon">▦</span>
+            </div>
+
+            <div class="calculator">
+
+                <div class="calculator-display">
+                    <div id="previousDisplay"></div>
+                    <input type="text" id="display"
+                        placeholder="0" readonly>
+                </div>
+                <div class="calculator-buttons">
+
+    <button class="operator clear" data-action="clear">C</button>
+    <button class="operator" data-action="backspace">⌫</button>
+    <button class="operator" data-value="%">%</button>
+    <button class="operator" data-value="/">÷</button>
+
+    <button class="operator" data-value="(">(</button>
+    <button class="operator" data-value=")">)</button>
+    <button class="operator" data-value="^">^</button>
+    <button class="operator" data-value="*">×</button>
+
+    <button data-value="7">7</button>
+    <button data-value="8">8</button>
+    <button data-value="9">9</button>
+    <button class="operator" data-value="-">−</button>
+
+    <button data-value="4">4</button>
+    <button data-value="5">5</button>
+    <button data-value="6">6</button>
+    <button class="operator" data-value="+">+</button>
+
+    <button data-value="1">1</button>
+    <button data-value="2">2</button>
+    <button data-value="3">3</button>
+    <button class="equal-btn" data-action="calculate">=</button>
+
+    <button class="sound-btn" id="soundBtn">🔊</button>
+    <button data-value="0">0</button>
+    <button data-value=".">.</button>
+    <button class="operator" data-action="clear">AC</button>
+
+   </div>
+
+
+                <p class="calculator-footer">POWERED BY YOUR MINI CALCULATOR</p>
+
+            </div>
+
+        </section>
+
+        <footer>
+            <p>Built with passion ❤️ and JavaScript</p>
+        </footer>
+
+    </main>
+
+    <audio id="calculatorSound" src="Kat Slater.mp3" loop></audio>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+

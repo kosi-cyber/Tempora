@@ -1,0 +1,462 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background:
+        radial-gradient(circle at top left, #123b70, transparent 40%),
+        radial-gradient(circle at bottom right, #702d22, transparent 40%),
+        #080d20;
+    color: white;
+    padding: 35px 18px;
+}
+
+.app {
+    width: 100%;
+    max-width: 1050px;
+    margin: auto;
+}
+
+/* TEMPERATURE CONVERTER */
+
+.heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.heading h1 {
+    font-size: clamp(30px, 5vw, 55px);
+    font-weight: 800;
+    letter-spacing: -2px;
+}
+
+.heading h1 span,
+.calculator-heading h2 span {
+    background: linear-gradient(90deg, #42caff, #c45bff, #ff865c);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.heading p {
+    color: #aebbd4;
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+.converter-card {
+    background: linear-gradient(135deg,
+        rgba(24, 52, 101, 0.92),
+        rgba(34, 24, 62, 0.95),
+        rgba(90, 42, 36, 0.8));
+    border: 1px solid rgba(107, 175, 255, 0.35);
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow: 0 0 35px rgba(36, 145, 255, 0.18);
+}
+
+.conversion-grid {
+    display: grid;
+    grid-template-columns: 1fr 65px 1fr;
+    align-items: center;
+    gap: 20px;
+}
+
+.input-side,
+.output-side {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    min-width: 0;
+}
+
+.input-side label,
+.output-side label {
+    color: #9eacc7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+select {
+    width: 100%;
+    padding: 13px;
+    border-radius: 12px;
+    background: #182440;
+    color: white;
+    border: 1px solid #465779;
+    font-size: 14px;
+    outline: none;
+}
+
+input,
+.result-display {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 5px;
+    font-size: clamp(25px, 4vw, 48px);
+    font-weight: bold;
+    border: none;
+    background: transparent;
+    color: white;
+    outline: none;
+}
+
+input::placeholder {
+    color: #72809d;
+    font-size: 18px;
+}
+
+.result-display {
+    color: #ffad7d;
+    overflow-wrap: anywhere;
+}
+
+.swap-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2px solid #8a65ff;
+    background: #182448;
+    color: #70d9ff;
+    font-size: 35px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(126, 90, 255, 0.35);
+    transition: 0.3s;
+}
+
+.swap-btn:hover {
+    transform: rotate(180deg);
+}
+
+.temperature-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+}
+#temperatureInput{
+    border: 1px solid;
+    border-radius: 10px;
+}
+
+.info-box {
+    background: rgba(17, 30, 60, 0.85);
+    border: 1px solid rgba(117, 147, 210, 0.2);
+    border-radius: 14px;
+    padding: 15px 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.info-box span {
+    font-size: 25px;
+}
+
+.info-box small {
+    display: block;
+    color: #aebbd4;
+    margin-bottom: 5px;
+}
+
+.info-box strong {
+    font-size: clamp(13px, 2vw, 19px);
+    overflow-wrap: anywhere;
+}
+
+.converter-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 25px;
+    gap: 10px;
+}
+
+.reset-btn {
+    padding: 11px 22px;
+    background: linear-gradient(90deg, #247ad1, #7654d8);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#status {
+    font-size: 12px;
+    color: #b7c7e6;
+    text-align: right;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0 45px;
+    color: #aabbd8;
+    font-size: 13px;
+}
+
+/* MINI CALCULATOR */
+
+.calculator-section {
+    max-width: 380px;
+    margin: 0 auto;
+}
+
+.calculator-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.calculator-heading h2 {
+    font-size: 23px;
+}
+
+.calculator-heading p {
+    font-size: 12px;
+    color: #9baac6;
+    margin-top: 5px;
+}
+
+.calculator-icon {
+    font-size: 27px;
+    color: #59caff;
+}
+
+.calculator {
+    background: linear-gradient(145deg, #182746, #10182e);
+    border: 1px solid rgba(91, 174, 255, 0.3);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 0 25px rgba(0, 140, 255, 0.13);
+}
+
+.calculator-display {
+    background: #080e1e;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-align: right;
+    min-height: 72px;
+}
+
+#previousDisplay {
+    color: #8291ae;
+    font-size: 12px;
+    min-height: 16px;
+}
+
+#display {
+    width: 100%;
+    padding: 3px 0;
+    text-align: right;
+    color: white;
+    font-size: 29px;
+    font-weight: bold;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calculator-buttons button {
+    min-width: 0;
+    height: 48px;
+    border: none;
+    border-radius: 11px;
+    background: #263858;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.calculator-buttons button:hover {
+    background: #3c5680;
+    transform: translateY(-2px);
+}
+
+.calculator-buttons .operator {
+    background: #254c78;
+    color: #65d5ff;
+}
+
+.calculator-buttons .clear {
+    background: #843d50;
+    color: white;
+}
+
+.calculator-buttons .equal-btn {
+    background: linear-gradient(135deg, #168bcb, #7754db);
+    color: white;
+}
+
+.calculator-buttons .sound-btn {
+    background: #39456a;
+}
+
+.calculator-footer {
+    text-align: center;
+    color: #788ba9;
+    font-size: 9px;
+    letter-spacing: 2px;
+    margin-top: 14px;
+}
+
+footer {
+    text-align: center;
+    color: #7586a5;
+    font-size: 12px;
+    margin-top: 35px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+    body {
+        padding: 25px 12px;
+    }
+
+    .heading {
+        margin-bottom: 22px;
+    }
+
+    .heading h1 {
+        letter-spacing: -1px;
+    }
+
+    .converter-card {
+        padding: 18px 13px;
+        border-radius: 18px;
+    }
+
+    .conversion-grid {
+        grid-template-columns: 1fr 40px 1fr;
+        gap: 8px;
+    }
+
+    .swap-btn {
+        width: 38px;
+        height: 38px;
+        font-size: 24px;
+    }
+
+    select {
+        font-size: 12px;
+        padding: 10px 5px;
+    }
+
+    .temperature-info {
+        gap: 7px;
+    }
+
+    .info-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 10px 4px;
+        gap: 5px;
+    }
+
+    .info-box span {
+        font-size: 21px;
+    }
+
+    .info-box small {
+        font-size: 10px;
+    }
+
+    .info-box strong {
+        font-size: 12px;
+    }
+
+    .features {
+        gap: 12px;
+        font-size: 11px;
+        margin-bottom: 35px;
+    }
+
+    .calculator-section {
+        max-width: 340px;
+    }
+
+    .calculator {
+        padding: 12px;
+    }
+
+    .calculator-buttons {
+        gap: 6px;
+    }
+
+    .calculator-buttons button {
+        height: 44px;
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .conversion-grid {
+        grid-template-columns: 1fr 32px 1fr;
+        gap: 5px;
+    }
+
+    .swap-btn {
+        width: 32px;
+        height: 32px;
+        font-size: 20px;
+    }
+
+    input,
+    .result-display {
+        font-size: 24px;
+    }
+}
+
+.welcome-popup {
+    position: fixed;
+    top: 25px;
+    left: 50px;
+    transform: translate(-50%,-20px);
+    background: rgba(20, 25, 50, 0.95);
+    color: white;
+    padding: 16px 24px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    box-shadow: 0 0 25px rgba(100, 120, 255, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    z-index: 9999;
+    transition: opacity 0.5s ease, transform 0.5s;
+    margin-left: 66px;
+}
+
+.welcome-popup span {
+   display: block;
+   font-size: 12px;
+   font-weight: normal;
+   margin-top: 5px;
+   color: #b8c5ff;
+}
+
+.welcome-popup.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+}
