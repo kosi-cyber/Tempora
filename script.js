@@ -45,6 +45,7 @@ function convertTemperature() {
         return;
     }
 
+
     // Convert Celsius into the selected unit.
     let result;
 
@@ -57,6 +58,25 @@ function convertTemperature() {
     }
 
     resultDisplay.textContent = formatNumber(result);
+
+    
+    let unitSymbol = "";
+
+    switch (toUnit.value) {
+        case "F":
+           unitSymbol = "°F";
+           break;
+
+        case "C":
+          unitSymbol = "°C";
+          break;
+          
+        case "K":
+        unitSymbol = "K"
+         break;  
+    }
+  
+    resultDisplay.textContent = formatNumber(result) + " " + unitSymbol;
 
     // Display all three temperature scales.
     celsiusInfo.textContent = formatNumber(celsius) + " °C";
